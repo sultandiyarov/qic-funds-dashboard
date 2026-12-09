@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QIC — Венчурные фонды</title>
+<link rel="icon" href="assets/qic_logo.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/q.css">
+</head>
+<body>
+<div id="dash-root">
+<div class="qic">
+<header class="q-header" id="top">
+  <img class="q-logo" src="assets/qic_logo.png" alt="Qazaqstan Investment Corporation">
+  <div class="q-htext"><h1>Венчурные фонды</h1>
+    <p class="q-sub">Департамент венчурных фондов · данные GP-отчётов за 3 квартал 2026 г. (на 30.09.2026)</p></div>
+</header>
+<nav class="q-nav" aria-label="Разделы">
+  <button type="button" class="q-tab" data-goto="overview" aria-selected="true">Обзор</button>
+  <button type="button" class="q-tab" data-goto="seo2" aria-selected="false">Sturgeon EO II</button>
+  <button type="button" class="q-tab" data-goto="qva2" aria-selected="false">Quest Ventures II</button>
+  <button type="button" class="q-tab" data-goto="s500" aria-selected="false">500 Startups V</button>
+  <button type="button" class="q-tab" data-goto="avf" aria-selected="false">Alem Ventures Fund</button>
+</nav>
+
+<section class="q-page" id="overview">
+  <div class="q-hero">
+  <div class="q-eyebrow">Портфель QIC · на 30.09.2026</div>
+  <p class="q-lead">QIC участвует в <b data-draw="tv" data-col="n_funds" data-fmt="int">—</b> венчурных фондах с совокупным обязательством
+  <b data-draw="tv" data-col="commitment" data-fmt="m">—</b>. Оплачено <b data-draw="tv" data-col="paid" data-fmt="m">—</b>, получено обратно <b data-draw="tv" data-col="distributions" data-fmt="m">—</b>, текущая стоимость долей — <b data-draw="tv" data-col="nav" data-fmt="m">—</b>.</p>
+  <div class="q-tiles">
+    <div class="q-tile"><div class="q-tl">Фондов</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="n_funds" data-fmt="int">—</div></div>
+    <div class="q-tile"><div class="q-tl">Обязательства QIC</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="commitment" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено QIC</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="paid" data-fmt="m">—</div>
+      <div class="q-ts"><span data-draw="tv" data-col="paid_pct" data-fmt="pct0">—</span> от обязательств</div></div>
+    <div class="q-tile"><div class="q-tl">Остаток обязательств</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="unfunded" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Возвращено QIC</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="distributions" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Стоимость долей QIC (NAV)</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="nav" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">TVPI по портфелю QIC</div><div class="q-tv dash-skeleton" data-draw="tv" data-col="tvpi" data-fmt="x">—</div>
+      <div class="q-ts">(возвраты + NAV) / оплачено</div></div>
+  </div>
+  </div>
+
+  <h2 class="q-h2">Фонды</h2>
+  <p class="q-cap">Нажмите на карточку, чтобы открыть портфель и кэш-коллы фонда.</p>
+  <div class="q-cards" data-draw="cards"></div>
+
+  <div class="q-card"><h3>Срок жизни и инвестиционный период</h3>
+    <p class="q-cap">Зелёная часть — инвестиционный период, золотая — оставшийся срок жизни; пунктир — отчётная дата 30.09.2026</p>
+    <div class="q-chart" data-draw="timeline"></div></div>
+
+  <div class="q-grid-ov">
+  <div class="q-card"><h3>Структура обязательств QIC</h3>
+    <p class="q-cap">Доля каждого фонда в общем обязательстве QIC</p>
+    <div class="q-chart q-donut" data-draw="donut"></div></div>
+  <div class="q-card"><h3>Обязательства, оплата и стоимость доли QIC по фондам, млн $</h3>
+    <div class="q-legend"><span><i style="background:var(--q-c1)"></i>Обязательство</span><span><i style="background:var(--q-c0)"></i>Оплачено</span><span><i style="background:var(--q-c2)"></i>Возвращено</span><span><i style="background:var(--q-c3)"></i>NAV доли</span></div>
+    <div class="q-chart" data-draw="commit"></div></div>
+  </div>
+
+  <div class="q-card"><h3>Сводная таблица</h3>
+    <div class="q-tblwrap"><table class="q-tbl"><thead><tr><th>Фонд</th><th>Тип</th><th class="num">Размер (факт)</th><th class="num">Обязательство QIC</th><th class="num">Доля QIC</th><th class="num">Оплачено</th><th class="num">Возвращено</th><th class="num">NAV доли QIC</th><th class="num">TVPI фонда</th><th>Окончание срока</th><th>Статус</th></tr></thead><tbody data-draw="ftable"></tbody></table></div></div>
+
+  <details class="q-details"><summary>Методика и источники</summary>
+    <ul>
+      <li>Оплачено, возвраты и NAV доли QIC — по CAS (Sturgeon, Quest) и финотчётности GP; для Alem Ventures Fund NAV доли QIC рассчитан пропорционально доле 31,58% на 30.09.2026, оплата — по мастер-файлу на 04.12.2026.</li>
+      <li>NAV доли QIC в 500 Startups V взят по счёту LP INV01482 ($10 млн, переведён в 2026 г.); требует подтверждения.</li>
+      <li>TVPI по портфелю QIC = (возвраты + NAV) / оплачено, по всем четырём фондам вместе.</li>
+      <li>Кэш-коллы — по мастер-файлам департамента, на долю QIC.</li>
+    </ul></details>
+</section>
+
+<section class="q-page" id="seo2" hidden>
+  <button type="button" class="q-back" data-goto="overview">← Все фонды</button>
+  <div class="q-hero q-fhero">
+  <div class="q-fhead">
+    <div><h2 data-draw="fv" data-fund="seo2" data-col="name" data-fmt="text">—</h2>
+      <p class="q-sub"><span data-draw="fv" data-fund="seo2" data-col="gp" data-fmt="text">—</span> · <span data-draw="fv" data-fund="seo2" data-col="status" data-fmt="text">—</span></p></div>
+  </div>
+  <div class="q-callout"><b>Главное за 3 квартал 2026.</b> <span data-draw="fv" data-fund="seo2" data-col="q3_summary" data-fmt="text">—</span></div>
+  <div class="q-tiles">
+    <div class="q-tile"><div class="q-tl">Размер фонда (факт)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="fund_size" data-fmt="m">—</div><div class="q-ts">Целевой <span data-draw="fv" data-fund="seo2" data-col="fund_target" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Обязательство QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="qic_commitment" data-fmt="m">—</div><div class="q-ts">Доля в фонде <span data-draw="fv" data-fund="seo2" data-col="qic_share" data-fmt="pct1">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="qic_paid" data-fmt="m">—</div><div class="q-ts">Остаток обязательства <span data-draw="fv" data-fund="seo2" data-col="qic_unfunded" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Возвращено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="qic_distributions" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Стоимость доли QIC (NAV)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="qic_nav" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Net IRR фонда</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="net_irr" data-fmt="pct2">—</div><div class="q-ts">Gross IRR <span data-draw="fv" data-fund="seo2" data-col="gross_irr" data-fmt="pct1">—</span></div></div><div class="q-tile"><div class="q-tl">TVPI фонда</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="tvpi" data-fmt="x">—</div><div class="q-ts">MOIC портфеля <span data-draw="fv" data-fund="seo2" data-col="moic" data-fmt="x">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Компаний в портфеле</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="seo2" data-col="n_companies" data-fmt="int">—</div></div>
+  </div>
+  </div>
+  <p class="q-note" data-draw="fv" data-fund="seo2" data-col="qic_paid_note" data-fmt="text">—</p>
+  <div class="q-grid2">
+    <div class="q-card"><h3>Параметры фонда</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Тип</dt><dd data-draw="fv" data-fund="seo2" data-col="fund_type" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Юрисдикция</dt><dd data-draw="fv" data-fund="seo2" data-col="domicile" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Стратегия</dt><dd data-draw="fv" data-fund="seo2" data-col="strategy" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Срок жизни: начало</dt><dd data-draw="fv" data-fund="seo2" data-col="life_start" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Срок жизни: окончание</dt><dd data-draw="fv" data-fund="seo2" data-col="life_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Продление</dt><dd data-draw="fv" data-fund="seo2" data-col="life_ext" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Инвест. период: окончание</dt><dd data-draw="fv" data-fund="seo2" data-col="ip_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Комиссии</dt><dd data-draw="fv" data-fund="seo2" data-col="fees" data-fmt="text">—</dd></div></dl></div>
+    <div class="q-card"><h3>Инвесторы и мандат</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Инвесторы фонда</dt><dd data-draw="fv" data-fund="seo2" data-col="investors" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Мандат на Казахстан</dt><dd data-draw="fv" data-fund="seo2" data-col="kz_mandate" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>NAV фонда</dt><dd data-draw="fv" data-fund="seo2" data-col="fund_nav" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Запрошено с LP (фонд)</dt><dd data-draw="fv" data-fund="seo2" data-col="fund_called" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Источники</dt><dd data-draw="fv" data-fund="seo2" data-col="sources" data-fmt="text">—</dd></div></dl></div>
+  </div>
+  
+  <div class="q-grid2">
+    <div class="q-card"><h3>IRR по кварталам</h3><p class="q-cap">Gross IRR портфеля и Net IRR фонда, по данным GP</p>
+      <div class="q-chart" data-draw="hist" data-metric="irr"></div></div>
+    <div class="q-card"><h3>MOIC и TVPI по кварталам</h3><p class="q-cap">Мультипликаторы портфеля и фонда</p>
+      <div class="q-chart" data-draw="hist" data-metric="mult"></div></div>
+  </div>
+  <h2 class="q-h2">Портфель</h2>
+  <div class="q-tiles q-tiles-sm">
+    <div class="q-tile"><div class="q-tl">Вложено (всего)</div><div class="q-tv" data-draw="pfs" data-fund="seo2" data-col="cost">—</div></div>
+    <div class="q-tile"><div class="q-tl">Текущая стоимость</div><div class="q-tv" data-draw="pfs" data-fund="seo2" data-col="fair_value">—</div></div>
+    <div class="q-tile"><div class="q-tl">Получено при выходах</div><div class="q-tv" data-draw="pfs" data-fund="seo2" data-col="proceeds">—</div></div>
+    <div class="q-tile"><div class="q-tl">Вложено в Казахстан</div><div class="q-tv" data-draw="pfs" data-fund="seo2" data-col="kz_cost">—</div>
+      <div class="q-ts"><span data-draw="pfs" data-fund="seo2" data-col="kz_n">—</span> поз.</div></div>
+  </div>
+  
+  <div class="q-card"><h3>Крупнейшие позиции: вложено и текущая стоимость</h3>
+    <p class="q-cap">Топ-15 по текущей стоимости и возвратам, млн $</p>
+    <div class="q-legend"><span><i style="background:var(--q-c1)"></i>Вложено</span><span><i style="background:var(--q-c0)"></i>Текущая стоимость + возвраты</span></div>
+    <div class="q-chart" data-draw="pfchart" data-fund="seo2"></div></div>
+  <div class="q-card">
+    <div class="q-tools">
+      <input type="search" class="q-search" data-fund="seo2" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <select class="dash-select q-stsel" data-draw="pfstatus" data-fund="seo2" aria-label="Статус"></select>
+      <label class="q-chk"><input type="checkbox" class="q-kz" data-fund="seo2"> Только Казахстан</label>
+      <span class="q-count" data-draw="pfcount" data-fund="seo2">—</span>
+    </div>
+    <div class="q-tblwrap q-tall"><table class="q-tbl"><thead><tr><th>Компания</th><th>Страна</th><th>Сектор</th><th>Дата инвестиции</th><th class="num">Вложено, $</th><th class="num">Справедливая стоимость, $</th><th class="num">Возвраты, $</th><th class="num">MOIC</th><th class="num">Доля фонда</th><th>Статус</th><th>Комментарий GP (Q3 2026)</th></tr></thead><tbody data-draw="pf" data-fund="seo2"></tbody></table></div>
+  </div>
+  <h2 class="q-h2">Кэш-коллы и распределения (доля QIC)</h2>
+  <p class="q-note">В мастер-файле три кэш-колла (DD20, DD21, DD27). По CAS при финальном закрытии фонда (DD34) взнос QIC уменьшен на $686 240; на счёте фонда удерживается $700 тыс. средств QIC, которые будут зачтены в будущие коллы. Списано в фонд $1,30 млн, обязательство QIC оплачено полностью.</p>
+  <div class="q-card"><h3>Накопленные взносы и возвраты QIC, млн $</h3>
+    <div class="q-legend"><span><i style="background:var(--q-c0)"></i>Взносы (накопленно)</span><span><i style="background:var(--q-c2)"></i>Возвраты (накопленно)</span></div>
+    <div class="q-chart" data-draw="cfchart" data-fund="seo2"></div></div>
+  <div class="q-card">
+    <div class="q-tblwrap"><table class="q-tbl q-cf"><thead><tr><th class="num">№</th><th>Документ</th><th>Уведомление</th><th>Оплата</th><th>Тип</th><th>Назначение</th><th class="num">Инвестиции</th><th class="num">Комиссия за управление</th><th class="num">Орг. расходы</th><th class="num">Прочие расходы</th><th class="num">Итого взнос</th><th class="num">Возврат</th><th>Комментарий</th></tr></thead>
+      <tbody data-draw="cf" data-fund="seo2"></tbody><tfoot><tr data-draw="cftot" data-fund="seo2"></tr></tfoot></table></div>
+  </div>
+</section>
+<section class="q-page" id="qva2" hidden>
+  <button type="button" class="q-back" data-goto="overview">← Все фонды</button>
+  <div class="q-hero q-fhero">
+  <div class="q-fhead">
+    <div><h2 data-draw="fv" data-fund="qva2" data-col="name" data-fmt="text">—</h2>
+      <p class="q-sub"><span data-draw="fv" data-fund="qva2" data-col="gp" data-fmt="text">—</span> · <span data-draw="fv" data-fund="qva2" data-col="status" data-fmt="text">—</span></p></div>
+  </div>
+  <div class="q-callout"><b>Главное за 3 квартал 2026.</b> <span data-draw="fv" data-fund="qva2" data-col="q3_summary" data-fmt="text">—</span></div>
+  <div class="q-tiles">
+    <div class="q-tile"><div class="q-tl">Размер фонда (факт)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="fund_size" data-fmt="m">—</div><div class="q-ts">Целевой <span data-draw="fv" data-fund="qva2" data-col="fund_target" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Обязательство QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="qic_commitment" data-fmt="m">—</div><div class="q-ts">Доля в фонде <span data-draw="fv" data-fund="qva2" data-col="qic_share" data-fmt="pct1">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="qic_paid" data-fmt="m">—</div><div class="q-ts">Остаток обязательства <span data-draw="fv" data-fund="qva2" data-col="qic_unfunded" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Возвращено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="qic_distributions" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Стоимость доли QIC (NAV)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="qic_nav" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">TVPI фонда</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="tvpi" data-fmt="x">—</div><div class="q-ts">Net IRR (CAS) <span data-draw="fv" data-fund="qva2" data-col="net_irr" data-fmt="pct1">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Компаний в портфеле</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="qva2" data-col="n_companies" data-fmt="int">—</div></div>
+  </div>
+  </div>
+  <p class="q-note" data-draw="fv" data-fund="qva2" data-col="qic_paid_note" data-fmt="text">—</p>
+  <div class="q-grid2">
+    <div class="q-card"><h3>Параметры фонда</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Тип</dt><dd data-draw="fv" data-fund="qva2" data-col="fund_type" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Юрисдикция</dt><dd data-draw="fv" data-fund="qva2" data-col="domicile" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Стратегия</dt><dd data-draw="fv" data-fund="qva2" data-col="strategy" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Срок жизни: начало</dt><dd data-draw="fv" data-fund="qva2" data-col="life_start" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Срок жизни: окончание</dt><dd data-draw="fv" data-fund="qva2" data-col="life_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Продление</dt><dd data-draw="fv" data-fund="qva2" data-col="life_ext" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Инвест. период: окончание</dt><dd data-draw="fv" data-fund="qva2" data-col="ip_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Комиссии</dt><dd data-draw="fv" data-fund="qva2" data-col="fees" data-fmt="text">—</dd></div></dl></div>
+    <div class="q-card"><h3>Инвесторы и мандат</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Инвесторы фонда</dt><dd data-draw="fv" data-fund="qva2" data-col="investors" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Мандат на Казахстан</dt><dd data-draw="fv" data-fund="qva2" data-col="kz_mandate" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>NAV фонда</dt><dd data-draw="fv" data-fund="qva2" data-col="fund_nav" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Запрошено с LP (фонд)</dt><dd data-draw="fv" data-fund="qva2" data-col="fund_called" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Источники</dt><dd data-draw="fv" data-fund="qva2" data-col="sources" data-fmt="text">—</dd></div></dl></div>
+  </div>
+  
+  <h2 class="q-h2">Портфель</h2>
+  <div class="q-tiles q-tiles-sm">
+    <div class="q-tile"><div class="q-tl">Вложено (всего)</div><div class="q-tv" data-draw="pfs" data-fund="qva2" data-col="cost">—</div></div>
+    <div class="q-tile"><div class="q-tl">Текущая стоимость</div><div class="q-tv" data-draw="pfs" data-fund="qva2" data-col="fair_value">—</div></div>
+    <div class="q-tile"><div class="q-tl">Получено при выходах</div><div class="q-tv" data-draw="pfs" data-fund="qva2" data-col="proceeds">—</div></div>
+    <div class="q-tile"><div class="q-tl">Вложено в Казахстан</div><div class="q-tv" data-draw="pfs" data-fund="qva2" data-col="kz_cost">—</div>
+      <div class="q-ts"><span data-draw="pfs" data-fund="qva2" data-col="kz_n">—</span> поз.</div></div>
+  </div>
+  
+  <div class="q-card"><h3>Крупнейшие позиции: вложено и текущая стоимость</h3>
+    <p class="q-cap">Топ-15 по текущей стоимости и возвратам, млн $</p>
+    <div class="q-legend"><span><i style="background:var(--q-c1)"></i>Вложено</span><span><i style="background:var(--q-c0)"></i>Текущая стоимость + возвраты</span></div>
+    <div class="q-chart" data-draw="pfchart" data-fund="qva2"></div></div>
+  <div class="q-card">
+    <div class="q-tools">
+      <input type="search" class="q-search" data-fund="qva2" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <select class="dash-select q-stsel" data-draw="pfstatus" data-fund="qva2" aria-label="Статус"></select>
+      <label class="q-chk"><input type="checkbox" class="q-kz" data-fund="qva2"> Только Казахстан</label>
+      <span class="q-count" data-draw="pfcount" data-fund="qva2">—</span>
+    </div>
+    <div class="q-tblwrap q-tall"><table class="q-tbl"><thead><tr><th>Компания</th><th>Страна</th><th>Тип</th><th class="num">Вложено, $</th><th class="num">Справедливая стоимость, $</th><th class="num">Выход / возвраты, $</th><th class="num">MOIC</th><th class="num">Доля фонда</th><th>Статус</th><th>Комментарий GP (Q3 2026)</th></tr></thead><tbody data-draw="pf" data-fund="qva2"></tbody></table></div>
+  </div>
+  <h2 class="q-h2">Кэш-коллы и распределения (доля QIC)</h2>
+  <p class="q-note">Мастер-файл показывает потоки брутто: часть возвратов шла с зачётом комиссий (отрицательные комиссии в строках возвратов), а возвраты неиспользованного капитала учтены как распределения. В CAS эти возвраты уменьшают взносы, поэтому «Оплачено» и «Возвращено» по CAS меньше итогов мастер-файла.</p>
+  <div class="q-card"><h3>Накопленные взносы и возвраты QIC, млн $</h3>
+    <div class="q-legend"><span><i style="background:var(--q-c0)"></i>Взносы (накопленно)</span><span><i style="background:var(--q-c2)"></i>Возвраты (накопленно)</span></div>
+    <div class="q-chart" data-draw="cfchart" data-fund="qva2"></div></div>
+  <div class="q-card">
+    <div class="q-tblwrap"><table class="q-tbl q-cf"><thead><tr><th class="num">№</th><th>Документ</th><th>Уведомление</th><th>Оплата</th><th>Тип</th><th class="num">Инвестиции</th><th class="num">Комиссия за управление</th><th class="num">Орг. расходы</th><th class="num">Прочие расходы</th><th class="num">Итого взнос</th><th class="num">Возврат</th><th>Комментарий</th></tr></thead>
+      <tbody data-draw="cf" data-fund="qva2"></tbody><tfoot><tr data-draw="cftot" data-fund="qva2"></tr></tfoot></table></div>
+  </div>
+</section>
+<section class="q-page" id="s500" hidden>
+  <button type="button" class="q-back" data-goto="overview">← Все фонды</button>
+  <div class="q-hero q-fhero">
+  <div class="q-fhead">
+    <div><h2 data-draw="fv" data-fund="s500" data-col="name" data-fmt="text">—</h2>
+      <p class="q-sub"><span data-draw="fv" data-fund="s500" data-col="gp" data-fmt="text">—</span> · <span data-draw="fv" data-fund="s500" data-col="status" data-fmt="text">—</span></p></div>
+  </div>
+  <div class="q-callout"><b>Главное за 3 квартал 2026.</b> <span data-draw="fv" data-fund="s500" data-col="q3_summary" data-fmt="text">—</span></div>
+  <div class="q-tiles">
+    <div class="q-tile"><div class="q-tl">Размер фонда (факт)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="fund_size" data-fmt="m">—</div><div class="q-ts">Целевой <span data-draw="fv" data-fund="s500" data-col="fund_target" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Обязательство QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="qic_commitment" data-fmt="m">—</div><div class="q-ts">Доля в фонде <span data-draw="fv" data-fund="s500" data-col="qic_share" data-fmt="pct1">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="qic_paid" data-fmt="m">—</div><div class="q-ts">Остаток обязательства <span data-draw="fv" data-fund="s500" data-col="qic_unfunded" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Возвращено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="qic_distributions" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Стоимость доли QIC (NAV)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="qic_nav" data-fmt="m">—</div><div class="q-ts">по счёту LP INV01482 — уточнить</div></div>
+    <div class="q-tile"><div class="q-tl">TVPI фонда</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="tvpi" data-fmt="x">—</div><div class="q-ts">Net IRR <span data-draw="fv" data-fund="s500" data-col="net_irr" data-fmt="pct2">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Активных компаний</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="s500" data-col="n_companies" data-fmt="int">—</div></div>
+  </div>
+  </div>
+  <p class="q-note" data-draw="fv" data-fund="s500" data-col="qic_paid_note" data-fmt="text">—</p>
+  <div class="q-grid2">
+    <div class="q-card"><h3>Параметры фонда</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Тип</dt><dd data-draw="fv" data-fund="s500" data-col="fund_type" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Юрисдикция</dt><dd data-draw="fv" data-fund="s500" data-col="domicile" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Стратегия</dt><dd data-draw="fv" data-fund="s500" data-col="strategy" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Срок жизни: начало</dt><dd data-draw="fv" data-fund="s500" data-col="life_start" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Срок жизни: окончание</dt><dd data-draw="fv" data-fund="s500" data-col="life_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Продление</dt><dd data-draw="fv" data-fund="s500" data-col="life_ext" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Инвест. период: окончание</dt><dd data-draw="fv" data-fund="s500" data-col="ip_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Комиссии</dt><dd data-draw="fv" data-fund="s500" data-col="fees" data-fmt="text">—</dd></div></dl></div>
+    <div class="q-card"><h3>Инвесторы и мандат</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Инвесторы фонда</dt><dd data-draw="fv" data-fund="s500" data-col="investors" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Мандат на Казахстан</dt><dd data-draw="fv" data-fund="s500" data-col="kz_mandate" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>NAV фонда</dt><dd data-draw="fv" data-fund="s500" data-col="fund_nav" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Запрошено с LP (фонд)</dt><dd data-draw="fv" data-fund="s500" data-col="fund_called" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Источники</dt><dd data-draw="fv" data-fund="s500" data-col="sources" data-fmt="text">—</dd></div></dl></div>
+  </div>
+  
+  <h2 class="q-h2">Портфель</h2>
+  <div class="q-tiles q-tiles-sm">
+    <div class="q-tile"><div class="q-tl">Вложено (всего)</div><div class="q-tv" data-draw="pfs" data-fund="s500" data-col="cost">—</div></div>
+    <div class="q-tile"><div class="q-tl">Текущая стоимость</div><div class="q-tv" data-draw="pfs" data-fund="s500" data-col="fair_value">—</div></div>
+    <div class="q-tile"><div class="q-tl">Получено при выходах</div><div class="q-tv" data-draw="pfs" data-fund="s500" data-col="proceeds">—</div></div>
+    <div class="q-tile"><div class="q-tl">Вложено в Казахстан</div><div class="q-tv" data-draw="pfs" data-fund="s500" data-col="kz_cost">—</div>
+      <div class="q-ts"><span data-draw="pfs" data-fund="s500" data-col="kz_n">—</span> поз.</div></div>
+  </div>
+  
+  <div class="q-card"><h3>Крупнейшие позиции: вложено и текущая стоимость</h3>
+    <p class="q-cap">Топ-15 по текущей стоимости и возвратам, млн $</p>
+    <div class="q-legend"><span><i style="background:var(--q-c1)"></i>Вложено</span><span><i style="background:var(--q-c0)"></i>Текущая стоимость + возвраты</span></div>
+    <div class="q-chart" data-draw="pfchart" data-fund="s500"></div></div>
+  <div class="q-card">
+    <div class="q-tools">
+      <input type="search" class="q-search" data-fund="s500" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <select class="dash-select q-stsel" data-draw="pfstatus" data-fund="s500" aria-label="Статус"></select>
+      <label class="q-chk"><input type="checkbox" class="q-kz" data-fund="s500"> Только Казахстан</label>
+      <span class="q-count" data-draw="pfcount" data-fund="s500">—</span>
+    </div>
+    <div class="q-tblwrap q-tall"><table class="q-tbl"><thead><tr><th>Компания</th><th class="num">Вложено, $</th><th class="num">Справедливая стоимость, $</th><th class="num">Поступления при выходе, $</th><th class="num">MOIC</th><th>Статус</th><th>Комментарий</th></tr></thead><tbody data-draw="pf" data-fund="s500"></tbody></table></div>
+  </div>
+  <h2 class="q-h2">Кэш-коллы и распределения (доля QIC)</h2>
+  <p class="q-note">Шесть кэш-коллов, обязательство оплачено полностью. Разбивки на инвестиции и комиссии в мастер-файле нет. Распределений в пользу QIC не было.</p>
+  <div class="q-card"><h3>Накопленные взносы и возвраты QIC, млн $</h3>
+    <div class="q-legend"><span><i style="background:var(--q-c0)"></i>Взносы (накопленно)</span><span><i style="background:var(--q-c2)"></i>Возвраты (накопленно)</span></div>
+    <div class="q-chart" data-draw="cfchart" data-fund="s500"></div></div>
+  <div class="q-card">
+    <div class="q-tblwrap"><table class="q-tbl q-cf"><thead><tr><th class="num">№</th><th>Документ</th><th>Уведомление</th><th>Оплата</th><th>Тип</th><th class="num">Инвестиции</th><th class="num">Комиссия за управление</th><th class="num">Орг. расходы</th><th class="num">Прочие расходы</th><th class="num">Итого взнос</th><th class="num">Возврат</th><th>Комментарий</th></tr></thead>
+      <tbody data-draw="cf" data-fund="s500"></tbody><tfoot><tr data-draw="cftot" data-fund="s500"></tr></tfoot></table></div>
+  </div>
+</section>
+<section class="q-page" id="avf" hidden>
+  <button type="button" class="q-back" data-goto="overview">← Все фонды</button>
+  <div class="q-hero q-fhero">
+  <div class="q-fhead">
+    <div><h2 data-draw="fv" data-fund="avf" data-col="name" data-fmt="text">—</h2>
+      <p class="q-sub"><span data-draw="fv" data-fund="avf" data-col="gp" data-fmt="text">—</span> · <span data-draw="fv" data-fund="avf" data-col="status" data-fmt="text">—</span></p></div>
+  </div>
+  <div class="q-callout"><b>Главное за 3 квартал 2026.</b> <span data-draw="fv" data-fund="avf" data-col="q3_summary" data-fmt="text">—</span></div>
+  <div class="q-tiles">
+    <div class="q-tile"><div class="q-tl">Размер фонда (факт)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="fund_size" data-fmt="m">—</div><div class="q-ts">Целевой <span data-draw="fv" data-fund="avf" data-col="fund_target" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Обязательство QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="qic_commitment" data-fmt="m">—</div><div class="q-ts">Доля в фонде <span data-draw="fv" data-fund="avf" data-col="qic_share" data-fmt="pct1">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="qic_paid" data-fmt="m">—</div><div class="q-ts">Запрошено <span data-draw="fv" data-fund="avf" data-col="qic_called" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Возвращено QIC</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="qic_distributions" data-fmt="m">—</div></div>
+    <div class="q-tile"><div class="q-tl">Стоимость доли QIC (NAV)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="qic_nav" data-fmt="m">—</div><div class="q-ts">расчётно, по доле в NAV фонда</div></div>
+    <div class="q-tile"><div class="q-tl">NAV фонда</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="fund_nav" data-fmt="m">—</div><div class="q-ts">Запрошено с LP <span data-draw="fv" data-fund="avf" data-col="fund_called" data-fmt="m">—</span></div></div>
+    <div class="q-tile"><div class="q-tl">Фондов в портфеле (подписано)</div><div class="q-tv dash-skeleton" data-draw="fv" data-fund="avf" data-col="n_companies" data-fmt="int">—</div></div>
+  </div>
+  </div>
+  <p class="q-note" data-draw="fv" data-fund="avf" data-col="qic_paid_note" data-fmt="text">—</p>
+  <div class="q-grid2">
+    <div class="q-card"><h3>Параметры фонда</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Тип</dt><dd data-draw="fv" data-fund="avf" data-col="fund_type" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Юрисдикция</dt><dd data-draw="fv" data-fund="avf" data-col="domicile" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Стратегия</dt><dd data-draw="fv" data-fund="avf" data-col="strategy" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Срок жизни: начало</dt><dd data-draw="fv" data-fund="avf" data-col="life_start" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Срок жизни: окончание</dt><dd data-draw="fv" data-fund="avf" data-col="life_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Продление</dt><dd data-draw="fv" data-fund="avf" data-col="life_ext" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>Инвест. период: окончание</dt><dd data-draw="fv" data-fund="avf" data-col="ip_end" data-fmt="date">—</dd></div><div class="q-dl-row"><dt>Комиссии</dt><dd data-draw="fv" data-fund="avf" data-col="fees" data-fmt="text">—</dd></div></dl></div>
+    <div class="q-card"><h3>Инвесторы и мандат</h3><dl class="q-dl">
+      <div class="q-dl-row"><dt>Инвесторы фонда</dt><dd data-draw="fv" data-fund="avf" data-col="investors" data-fmt="text">—</dd></div><div class="q-dl-row"><dt>Мандат на Казахстан</dt><dd data-draw="fv" data-fund="avf" data-col="kz_mandate" data-fmt="text">—</dd></div>
+      <div class="q-dl-row"><dt>NAV фонда</dt><dd data-draw="fv" data-fund="avf" data-col="fund_nav" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Запрошено с LP (фонд)</dt><dd data-draw="fv" data-fund="avf" data-col="fund_called" data-fmt="m">—</dd></div><div class="q-dl-row"><dt>Источники</dt><dd data-draw="fv" data-fund="avf" data-col="sources" data-fmt="text">—</dd></div></dl></div>
+  </div>
+  
+  <h2 class="q-h2">Портфель фондов</h2>
+  <div class="q-tiles q-tiles-sm">
+    <div class="q-tile"><div class="q-tl">Оплачено в фонды (по стоимости)</div><div class="q-tv" data-draw="pfs" data-fund="avf" data-col="cost">—</div></div>
+    <div class="q-tile"><div class="q-tl">Текущая стоимость</div><div class="q-tv" data-draw="pfs" data-fund="avf" data-col="fair_value">—</div></div>
+    <div class="q-tile"><div class="q-tl">Получено от фондов</div><div class="q-tv" data-draw="pfs" data-fund="avf" data-col="proceeds">—</div></div>
+    <div class="q-tile"><div class="q-tl">Оплачено в региональные фонды</div><div class="q-tv" data-draw="pfs" data-fund="avf" data-col="kz_cost">—</div>
+      <div class="q-ts"><span data-draw="pfs" data-fund="avf" data-col="kz_n">—</span> фонда с мандатом на РК</div></div>
+  </div>
+  
+  <div class="q-card">
+    <div class="q-tools">
+      <input type="search" class="q-search" data-fund="avf" placeholder="Поиск по названию" aria-label="Поиск по названию">
+      <select class="dash-select q-stsel" data-draw="pfstatus" data-fund="avf" aria-label="Статус"></select>
+      <label class="q-chk"><input type="checkbox" class="q-kz" data-fund="avf"> Только с мандатом на Казахстан</label>
+      <span class="q-count" data-draw="pfcount" data-fund="avf">—</span>
+    </div>
+    <div class="q-tblwrap q-tall"><table class="q-tbl"><thead><tr><th>Фонд</th><th>Тип</th><th>География</th><th class="num">Обязательство AVF, $</th><th class="num">Оплачено AVF (по стоимости), $</th><th>Дата подписания</th><th>Статус</th><th>Комментарий</th></tr></thead><tbody data-draw="pf" data-fund="avf"></tbody></table></div>
+  </div>
+  <h2 class="q-h2">Кэш-коллы и распределения (доля QIC)</h2>
+  <p class="q-note">По обновлённому мастер-файлу (04.12.2026) оплачены все 7 кэш-коллов. Коллы 4 и 6 направлены на взносы в Sturgeon EO II, колл 7 — в MOST Acceleration Fund; коллы 5–7 оплачены после отчётной даты 30.09.2026.</p>
+  <div class="q-card"><h3>Накопленные взносы QIC, млн $</h3>
+    <div class="q-legend"><span><i style="background:var(--q-c0)"></i>Взносы (накопленно)</span></div>
+    <div class="q-chart" data-draw="cfchart" data-fund="avf"></div></div>
+  <div class="q-card">
+    <div class="q-tblwrap"><table class="q-tbl q-cf"><thead><tr><th class="num">№</th><th>Документ</th><th>Уведомление</th><th>Оплата</th><th>Тип</th><th>Назначение</th><th class="num">Инвестиции</th><th class="num">Комиссия за управление</th><th class="num">Орг. расходы</th><th class="num">Прочие расходы</th><th class="num">Итого взнос</th><th class="num">Возврат</th><th>Комментарий</th></tr></thead>
+      <tbody data-draw="cf" data-fund="avf"></tbody><tfoot><tr data-draw="cftot" data-fund="avf"></tr></tfoot></table></div>
+  </div>
+</section>
+<footer class="q-foot">Qazaqstan Investment Corporation · Департамент венчурных фондов · Для внутреннего использования</footer>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="js/dash-shim.js"></script>
+<script src="js/q1.js"></script>
+<script src="js/q2.js"></script>
+<script src="js/q3.js"></script>
+<script>dash.start();</script>
+</body>
+</html>
